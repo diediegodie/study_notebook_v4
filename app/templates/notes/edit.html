@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Note - {{ config.APP_NAME }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="editor-page" data-note-id="{{ note_id if note_id else '' }}">
+    <div class="editor-header">
+        <input type="text" class="note-title-input" placeholder="Note Title" value="{{ note.title if note else '' }}"
+            id="note-title">
+        <div class="editor-actions">
+            <button class="btn btn-primary" id="save-note">Save</button>
+            <button class="btn btn-icon" id="toggle-preview" title="Toggle Preview" aria-pressed="true"
+                aria-label="Hide editor, show preview">👁️</button>
+            <button class="btn btn-icon" id="more-actions" title="More Actions">⋯</button>
+        </div>
+    </div>
+
+    <div class="editor-container">
+        <div class="editor-column" id="editor-column">
+            <div class="editor-toolbar">
+                <button class="toolbar-btn" data-format="bold" title="Bold">B</button>
+                <button class="toolbar-btn" data-format="italic" title="Italic">I</button>
+                <div class="toolbar-separator"></div>
+                <button class="toolbar-btn" data-format="h1" title="Heading 1">H1</button>
+                <button class="toolbar-btn" data-format="h2" title="Heading 2">H2</button>
+                <button class="toolbar-btn" data-format="h3" title="Heading 3">H3</button>
+                <div class="toolbar-separator"></div>
+                <button class="toolbar-btn" data-format="list" title="List">•</button>
+                <button class="toolbar-btn" data-format="link" title="Link">🔗</button>
+                <button class="toolbar-btn" data-format="code" title="Code">{ }</button>
+                <button class="toolbar-btn" data-format="hr" title="Horizontal Rule">—</button>
+                <div class="toolbar-separator"></div>
+                <input type="text" class="tags-input" placeholder="Add tags (comma separated)" id="note-tags"
+                    value="{{ note.tags|join(', ') if note and note.tags else '' }}">
+            </div>
+            <textarea class="markdown-editor" placeholder="Start writing your note here... Use Markdown for formatting."
+                id="note-content">{{ note.content if note else '' }}</textarea>
+        </div>
+
+        <div class="preview-column" id="preview-column">
+            <div class="preview-header">
+                <h3>Preview</h3>
+            </div>
+            <div class="markdown-preview" id="markdown-preview">
+                <!-- Markdown preview will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="editor-footer">
+        <div class="editor-status">
+            <span id="save-status">Not saved</span>
+            <span id="last-saved" class="timestamp"></span>
+        </div>
+        <div class="editor-meta">
+            <span id="word-count">0 words</span>
+            <span id="char-count">0 characters</span>
+        </div>
+    </div>
+</div>
+
+<!-- More Actions Menu (hidden) -->
+<div class="dropdown-menu" id="more-actions-menu">
+    <button class="dropdown-item" id="export-note">Export as Markdown</button>
+    <button class="dropdown-item" id="duplicate-note">Duplicate Note</button>
+    <button class="dropdown-item" id="archive-note">Archive Note</button>
+    <hr class="dropdown-divider">
+    <button class="dropdown-item text-danger" id="delete-note">Delete Note</button>
+</div>
+{% endblock %}
+
+{% block footer %}
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}

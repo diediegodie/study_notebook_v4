@@ -1,0 +1,68 @@
+<!-- Sidebar Navigation Component -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>Notes</h2>
+        <button class="btn btn-icon sidebar-close" id="close-sidebar" aria-label="Close sidebar">
+            <span class="icon">×</span>
+        </button>
+    </div>
+
+    <div class="sidebar-controls">
+        <div class="search-wrapper">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="sidebar-search" 
+                placeholder="Search notes..."
+                aria-label="Search notes"
+            >
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="filter-controls">
+            <button 
+                class="filter-btn active" 
+                data-filter="active" 
+                aria-pressed="true"
+                title="Show active notes"
+            >
+                Active
+            </button>
+            <button 
+                class="filter-btn" 
+                data-filter="archived" 
+                aria-pressed="false"
+                title="Show archived notes"
+            >
+                Archived
+            </button>
+            <button 
+                class="filter-btn" 
+                data-filter="all" 
+                aria-pressed="false"
+                title="Show all notes"
+            >
+                All
+            </button>
+        </div>
+    </div>
+
+    <div class="sidebar-content">
+        <ul class="notes-list" id="notes-list" role="listbox">
+            <li class="notes-list-empty">
+                <p>No notes yet</p>
+                <small>Create your first note to get started</small>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <button class="btn btn-primary btn-full" id="new-note-btn" aria-label="Create new note">
+            <span class="icon">+</span>
+            New Note
+        </button>
+    </div>
+</aside>
+
+<!-- Sidebar overlay for mobile -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>

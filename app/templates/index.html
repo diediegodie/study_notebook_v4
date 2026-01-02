@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="homepage-container">
+    <header class="homepage-header">
+        <div class="welcome-section">
+            <h2>Your Local-First Notebook</h2>
+            <p class="subtitle">A minimalist, offline-first note-taking app with clean design and robust features.</p>
+        </div>
+
+        <div class="cta-section">
+            <button class="btn btn-primary" id="create-first-note">
+                <span class="icon">+</span>
+                Create Your First Note
+            </button>
+            <p class="hint">No account required. Your data stays on your device.</p>
+        </div>
+    </header>
+
+    <section class="demo-section">
+        <div class="demo-preview">
+            <div class="editor-placeholder">
+                <div class="editor-header">
+                    <div class="editor-tabs">
+                        <div class="tab active">Welcome.md</div>
+                        <div class="tab">Ideas.md</div>
+                        <div class="tab">+</div>
+                    </div>
+                </div>
+                <div class="editor-content">
+                    <pre class="markdown-preview"># Welcome to Bloco de Notas Tunado
+
+## Your Local-First Notebook
+
+This is a **markdown preview** of what your notes will look like.
+
+### Features at a glance:
+- **Markdown support**
+- **Instant search**
+- **Folder organization**
+- **Tagging system**
+
+Start writing by clicking "Create Your First Note" above!</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

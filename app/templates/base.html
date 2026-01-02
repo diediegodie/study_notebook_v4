@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ config.APP_NAME }} {{ config.APP_VERSION }}{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/notebook.svg') }}">
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/ui.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/notes.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/sidebar.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <div class="app-container">
+        {% include "components/_sidebar.html" %}
+        
+        {% block navbar %}
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>{{ config.APP_NAME }}</h1>
+                <span class="version">{{ config.APP_VERSION }}</span>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn btn-icon" id="toggle-sidebar" aria-label="Toggle sidebar">
+                    <span class="icon">☰</span>
+                </button>
+            </div>
+        </nav>
+        {% endblock %}
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        {% block footer %}
+        <footer class="footer">
+            <p>Local-first • Privacy-focused • Minimalist</p>
+        </footer>
+        {% endblock %}
+    </div>
+</body>
+
+</html>
