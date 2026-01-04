@@ -70,6 +70,21 @@ A modern, minimalist note-taking application built with Flask, SQLite, and vanil
    pip install -r requirements.txt
    ```
 
+4. **Notes about secrets & quick dev start**
+
+- The app provides a development-safe default for `SECRET_KEY` when `FLASK_ENV` is not `production`. For local development you can either set `SECRET_KEY` in a `.env` file (recommended) or start the app inline:
+
+```bash
+# temporary for one run (no file edits)
+SECRET_KEY=dev-secret FLASK_APP=run.py FLASK_ENV=development python run.py
+```
+
+- A helper script `scripts/dev_bootstrap.sh` is provided to create a local `.venv`, install dependencies and copy `.env.example` to `.env` if none exists. It is optional but convenient for new devs:
+
+```bash
+bash scripts/dev_bootstrap.sh
+```
+
 4. **Initialize database**
    ```bash
    flask db upgrade
