@@ -27,17 +27,17 @@
 <body>
     <div class="app-container">
         {% include "components/_sidebar.html" %}
-        
+
         {% block navbar %}
         <nav class="navbar">
-            <div class="navbar-brand">
-                <h1>{{ config.APP_NAME }}</h1>
-                <span class="version">{{ config.APP_VERSION }}</span>
-            </div>
             <div class="navbar-actions">
                 <button class="btn btn-icon" id="toggle-sidebar" aria-label="Toggle sidebar">
                     <span class="icon">☰</span>
                 </button>
+            </div>
+            <div class="navbar-brand" aria-hidden="false">
+                <!-- Visible brand removed for denser header; keep accessible name for screen readers -->
+                <span class="sr-only">{{ config.APP_NAME }} {{ config.APP_VERSION }}</span>
             </div>
         </nav>
         {% endblock %}

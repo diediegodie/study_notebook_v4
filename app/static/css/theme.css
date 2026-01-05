@@ -1,6 +1,9 @@
 /* Theme variables - Consistent design system */
 :root {
     /* Colors - Minimalist palette */
+    --sidebar-width: 300px;
+    --header-height: calc(var(--space-xl) * 2); /* vertical rhythm: header top+bottom spacing */
+    --footer-height: var(--header-height); /* footer follows header height */
     --color-primary: #2563eb;
     --color-primary-dark: #1d4ed8;
     --color-secondary: #64748b;
@@ -17,15 +20,15 @@
     --font-size-lg: 18px;
     --line-height: 1.6;
     
-    /* Spacing */
-    --space-xs: 4px;
-    --space-sm: 8px;
-    --space-md: 16px;
-    --space-lg: 24px;
-    --space-xl: 32px;
+    /* Spacing (reduced for a tighter UI) - reduced ~25% */
+    --space-xs: 3px;
+    --space-sm: 6px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
     
     /* Borders */
-    --border-radius: 8px;
+    --border-radius: 6px;
     --border-width: 1px;
     
     /* Shadows */

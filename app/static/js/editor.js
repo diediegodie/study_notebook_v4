@@ -15,6 +15,10 @@ class NoteEditor {
     this.setupAutoSave();
     this.updateCounts();
     this.renderPreview();
+
+    // mark app container as editing when editor page is active
+    const appContainer = document.querySelector('.app-container');
+    if (appContainer) appContainer.classList.add('editing');
   }
 
   initializeElements() {

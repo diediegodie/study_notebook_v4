@@ -11,6 +11,7 @@ const Sidebar = {
     elements: {
         sidebar: null,
         overlay: null,
+        container: null,
         searchInput: null,
         filterBtns: null,
         notesList: null,
@@ -29,6 +30,8 @@ const Sidebar = {
     cacheElements() {
         this.elements.sidebar = document.getElementById('sidebar');
         this.elements.overlay = document.getElementById('sidebar-overlay');
+        // Cache main app container to toggle layout classes when sidebar closes
+        this.elements.container = document.querySelector('.app-container');
         this.elements.searchInput = document.getElementById('sidebar-search');
         this.elements.filterBtns = document.querySelectorAll('.filter-btn');
         this.elements.notesList = document.getElementById('notes-list');
@@ -78,18 +81,24 @@ const Sidebar = {
     setupResponsive() {
         const isMobile = window.innerWidth < 768;
         if (isMobile) {
+            // On mobile start closed so user opens via toggle (overlay will show on open)
             this.closeSidebar();
-            this.elements.closeBtn.style.display = 'block';
+            if (this.elements.closeBtn) this.elements.closeBtn.style.display = 'block';
         }
 
         window.addEventListener('resize', () => {
             const nowMobile = window.innerWidth < 768;
-            if (nowMobile && this.state.isOpen) {
-                // Keep mobile behavior
-            } else if (!nowMobile && !this.state.isOpen) {
-                // Auto-open on desktop
-                this.openSidebar();
-                this.elements.closeBtn.style.display = 'none';
+            if (nowMobile) {
+                // Mobile: keep the current open/closed state; show close button when open
+                if (this.state.isOpen) {
+                    if (this.elements.closeBtn) this.elements.closeBtn.style.display = 'block';
+                }
+            } else {
+                // Desktop: ensure sidebar is open and remove mobile-only close button
+                if (!this.state.isOpen) {
+                    this.openSidebar();
+                }
+                if (this.elements.closeBtn) this.elements.closeBtn.style.display = 'none';
             }
         });
     },
@@ -265,18 +274,35 @@ const Sidebar = {
         }
     },
 
+    // Mobile vs Desktop behavior: on mobile opening the sidebar should show the overlay
+    // and prevent background scroll. On desktop, closing the sidebar should expand the
+    // main content (add .sidebar-closed to container) and NOT show the dark overlay.
     openSidebar() {
         this.state.isOpen = true;
         this.elements.sidebar.classList.remove('closed');
-        this.elements.overlay.classList.remove('visible');
-        document.body.style.overflow = '';
+        // Show overlay only on small screens
+        if (window.innerWidth < 768) {
+            this.elements.overlay.classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        } else {
+            this.elements.overlay.classList.remove('visible');
+            document.body.style.overflow = '';
+        }
+        if (this.elements.container) {
+            this.elements.container.classList.remove('sidebar-closed');
+        }
     },
 
     closeSidebar() {
         this.state.isOpen = false;
         this.elements.sidebar.classList.add('closed');
-        this.elements.overlay.classList.add('visible');
-        document.body.style.overflow = 'hidden';
+        // On close we remove overlay and restore scroll; on desktop we also mark container
+        // as sidebar-closed so the main content expands into the left area.
+        if (this.elements.overlay) this.elements.overlay.classList.remove('visible');
+        document.body.style.overflow = '';
+        if (this.elements.container) {
+            this.elements.container.classList.add('sidebar-closed');
+        }
     },
 
     showError(message) {

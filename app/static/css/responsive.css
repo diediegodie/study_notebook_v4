@@ -20,12 +20,11 @@
         padding: var(--space-sm);
     }
     
-    .navbar-brand h1 {
-        font-size: 1.25rem;
-    }
+    /* Brand heading is visually hidden in tighter UI; no mobile font-size override needed */
     
     .main-content {
         padding: var(--space-md);
+        padding-bottom: var(--footer-height); /* preserve reserved footer space on narrow viewports */
     }
     
     .homepage-header {
