@@ -2,37 +2,37 @@
 
 A modern, minimalist note-taking application built with Flask, SQLite, and vanilla JavaScript. Features real-time search, note filtering, archive functionality, and responsive design.
 
-**Status:** ✅ v4.1 - Fully Operational with Sidebar Navigation
+**Status:** v4.1 - Fully Operational with Sidebar Navigation
 
 ---
 
-## 🎯 Features
+## Features
 
 ### Core Note Management
-- ✅ Create, read, update, and delete notes
-- ✅ Rich text editing with markdown support (coming soon)
-- ✅ Tag-based organization
-- ✅ Auto-save functionality (coming soon)
-- ✅ Full-text search across notes
+- Create, read, update, and delete notes
+- Rich text editing with markdown support (coming soon)
+- Tag-based organization
+- Auto-save functionality (coming soon)
+- Full-text search across notes
 
 ### Sidebar Navigation (NEW!)
-- ✅ Quick note browsing with real-time updates
-- ✅ Smart search across title, content, and tags
-- ✅ Filter by active/archived notes
-- ✅ Archive/unarchive notes directly from sidebar
-- ✅ Create new notes with one click
-- ✅ Responsive design (desktop fixed + mobile overlay)
+- Quick note browsing with real-time updates
+- Smart search across title, content, and tags
+- Filter by active/archived notes
+- Archive/unarchive notes directly from sidebar
+- Create new notes with one click
+- Responsive design (desktop fixed + mobile overlay)
 
 ### Design & Accessibility
-- ✅ Clean, minimal, and modern UI
-- ✅ Fully responsive (mobile, tablet, desktop)
-- ✅ WCAG 2.1 AA accessibility compliant
-- ✅ Dark/light theme support (design system ready)
-- ✅ Keyboard navigation support
+- Clean, minimal, and modern UI
+- Fully responsive (mobile, tablet, desktop)
+- WCAG 2.1 AA accessibility compliant
+- Dark/light theme support (design system ready)
+- Keyboard navigation support
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
@@ -45,7 +45,7 @@ A modern, minimalist note-taking application built with Flask, SQLite, and vanil
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### Requirements
 - Python 3.8+
@@ -99,7 +99,7 @@ The app will start at `http://localhost:5000`
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 study_notebook_v4/
@@ -152,7 +152,7 @@ study_notebook_v4/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Create Your First Note
 
@@ -176,7 +176,7 @@ study_notebook_v4/
 
 ---
 
-## 📱 Responsive Design
+## Responsive Design
 
 ### Desktop (1024px+)
 - Fixed 300px sidebar on left
@@ -196,7 +196,7 @@ study_notebook_v4/
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Run All Tests
 ```bash
@@ -205,13 +205,13 @@ python tests/test_sidebar.py    # Sidebar integration (10 tests)
 ```
 
 ### Current Test Results
-- ✅ **Bootstrap Tests:** 25/25 passing
-- ✅ **Sidebar Tests:** 10/10 passing
-- ✅ **Type Safety:** 0 type checking warnings
+- **Bootstrap Tests:** 25/25 passing
+- **Sidebar Tests:** 10/10 passing
+- **Type Safety:** 0 type checking warnings
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Notes API
 
@@ -240,7 +240,7 @@ python tests/test_sidebar.py    # Sidebar integration (10 tests)
 
 ---
 
-## 🎨 Design System
+## Design System
 
 ### Color Palette
 - Primary: `#3B82F6` (Blue)
@@ -259,7 +259,7 @@ python tests/test_sidebar.py    # Sidebar integration (10 tests)
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 - [TECHNICAL_STACK.md](docs/TECHNICAL_STACK.md) - Architecture & implementation details
 - [USER_FLOWS.md](docs/USER_FLOWS.md) - User workflows & interactions
@@ -271,7 +271,7 @@ python tests/test_sidebar.py    # Sidebar integration (10 tests)
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### App won't start?
 ```bash
@@ -298,7 +298,7 @@ flask db upgrade
 
 ---
 
-## 🚀 Upcoming Features
+## Upcoming Features
 
 ### Phase 2 (Medium Priority)
 - [ ] Markdown preview rendering
@@ -316,7 +316,7 @@ flask db upgrade
 
 ---
 
-## 📝 Development Rules
+## Development Rules
 
 Follow these rules when contributing:
 
@@ -331,12 +331,12 @@ See [docs/rules.md](docs/rules.md) for detailed guidelines.
 
 ---
 
-## 📄 License
+## License
 
 This project is in development. See LICENSE file for details.
 
 ---
 
-## 👤 Author
+## Author
 
-Built with ❤️ for better note-taking
+Built with love for better note-taking
