@@ -101,7 +101,7 @@ body {
     padding: 0;
 }
 
-/* Footer - fixed to viewport bottom but align its inner content with main area */
+/* Footer - fixed to viewport bottom, full-width container */
 .footer {
     position: fixed;
     bottom: 0;
@@ -116,22 +116,28 @@ body {
     overflow: hidden;
 }
 
-/* Align the footer's inner content with the main content area (respect sidebar width)
-   - use the existing <p> inside the footer as the inner content wrapper to avoid changing templates */
+/* Footer inner wrapper - aligns content with main content area (respects sidebar width) */
+.footer-inner {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 var(--space-md);
+    margin-left: var(--sidebar-width);
+    max-width: calc(100% - var(--sidebar-width));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer text styling */
 .footer > p {
     margin: 0;
-    padding: 0 var(--space-md);
-    width: 100%;
-    max-width: calc(100% - var(--sidebar-width));
-    margin-left: var(--sidebar-width);
-    box-sizing: border-box;
-    text-align: center;
     color: var(--color-text-light);
     font-size: var(--font-size-sm);
+    text-align: center;
 }
 
 /* When the app uses the sidebar-closed state, align footer content to the page left edge */
-.app-container.sidebar-closed .footer > p {
+.app-container.sidebar-closed .footer-inner {
     margin-left: 0;
     max-width: 100%;
 }
@@ -140,13 +146,11 @@ body {
 @media (max-width: 768px) {
     .footer {
         height: auto; /* allow multiple-line footers if needed */
-        position: fixed;
     }
-    .footer > p {
+    .footer-inner {
         margin-left: 0;
         max-width: 100%;
         padding: var(--space-sm) var(--space-md);
-        text-align: center;
     }
 }
 

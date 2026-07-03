@@ -104,6 +104,5 @@ build/
 __pycache__/
 
 # Other
-docs/
 .github/
 !.env.example
